@@ -24,7 +24,7 @@ export default function DashboardPage() {
         axios.get(API_ENDPOINTS.PARTNERS),
       ]);
 
-      const newContacts = contactsRes.data.data.filter(c => c.status === 'new').length;
+      const newContacts = contactsRes.data.data.filter(c => c.status === 'unread').length;
 
       setStats({
         totalVideos: videosRes.data.data.length,
@@ -112,7 +112,7 @@ export default function DashboardPage() {
 
 const styles = {
   container: {
-    maxWidth: '1400px',
+    width: '100%',
   },
   title: {
     fontSize: '32px',

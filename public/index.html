@@ -4,30 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Makeplus - Solutions Marketing & Événementiel">
-    <title>Makeplus - Plus qu'un partenaire</title>
+    <title>Makeplus - Plus qu'un Partenaire</title>
     <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
     <!-- Navigation Bar -->
     <nav class="navbar glass-nav">
         <div class="nav-container">
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
             <div class="nav-logo">
                 <img src="/assets/ui-components/Les SVG/Makeplus Logo Variation/Makeplus Full logo.svg" alt="Makeplus">
             </div>
             <div class="nav-links">
                 <a href="#home" class="nav-link" data-fr="Accueil" data-en="Home">Accueil</a>
-                <a href="#videos" class="nav-link" data-fr="Vidéos" data-en="Videos">Vidéos</a>
+                <a href="#projects" class="nav-link" data-fr="Projets" data-en="Projects">Projets</a>
                 <a href="#partners" class="nav-link" data-fr="Partenaires" data-en="Partners">Partenaires</a>
                 <a href="#services" class="nav-link" data-fr="Services" data-en="Services">Services</a>
                 <a href="#contact" class="nav-link" data-fr="Contact" data-en="Contact">Contact</a>
             </div>
             <div class="nav-right">
-                <!-- Mobile Menu Toggle -->
-                <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu">
-                    <span class="hamburger-line"></span>
-                    <span class="hamburger-line"></span>
-                    <span class="hamburger-line"></span>
-                </button>
                 <div class="language-switcher">
                     <button class="lang-btn active" data-lang="fr">FR</button>
                     <span class="lang-divider">|</span>
@@ -36,9 +36,22 @@
             </div>
         </div>
     </nav>
+    
+    <!-- Mobile Sidebar -->
+    <div class="mobile-sidebar" id="mobile-sidebar">
+        <div class="mobile-sidebar-content">
+            <a href="#home" class="mobile-nav-link" data-fr="Accueil" data-en="Home">Accueil</a>
+            <a href="#projects" class="mobile-nav-link" data-fr="Projets" data-en="Projects">Projets</a>
+            <a href="#partners" class="mobile-nav-link" data-fr="Partenaires" data-en="Partners">Partenaires</a>
+            <a href="#services" class="mobile-nav-link" data-fr="Services" data-en="Services">Services</a>
+            <a href="#contact" class="mobile-nav-link" data-fr="Contact" data-en="Contact">Contact</a>
+        </div>
+    </div>
+    
+    <div class="mobile-sidebar-overlay" id="mobile-sidebar-overlay"></div>
 
     <!-- Hero Section with Logo Only -->
-    <section id="home" class="hero-section">
+    <section id="home" class="hero-section"> 
         <!-- Video Background -->
         <div class="video-background">
             <video autoplay muted loop playsinline preload="auto" id="hero-video">
@@ -50,49 +63,36 @@
         </div>
         
         <!-- Plus qu'un partenaire - Middle Left Card -->
-        <div class="hero-tagline">
+        <div class="hero-tagline reveal-fade-in">
             <div class="tagline-card">
                 <div class="tagline-content">
-                    <span class="tagline-normal" data-fr="PLUS QU'UN" data-en="MORE THAN">PLUS QU'UN</span>
-                    <span class="tagline-script" data-fr="partenaire" data-en="partner">partenaire</span>
+                    <span class="tagline-normal" data-fr="PLUS QU'UN" data-en="MORE THAN A">PLUS QU'UN</span>
+                    <span class="tagline-script" data-fr="Partenaire" data-en="Partner">Partenaire</span>
                 </div>
             </div>
         </div>
         
-        <!-- Stats Section - Right Side -->
-        <div class="hero-stats">
+        <!-- Stats Section - Right Side with Counter Animation -->
+        <div class="hero-stats reveal-slide-left">
             <div class="stat-item">
-                <div class="stat-number">11+</div>
+                <div class="stat-number counter" data-target="17">17+</div>
                 <div class="stat-label" data-fr="Congrés Internationale" data-en="International Congress">Congrés Internationale</div>
             </div>
             <div class="stat-item">
-                <div class="stat-number">24+</div>
+                <div class="stat-number counter" data-target="30">30+</div>
                 <div class="stat-label" data-fr="Symposium" data-en="Symposium">Symposium</div>
             </div>
             <div class="stat-item">
-                <div class="stat-number">28+</div>
+                <div class="stat-number counter" data-target="42">42+</div>
                 <div class="stat-label" data-fr="Societé satisfait" data-en="Satisfied Companies">Societé satisfait</div>
             </div>
         </div>
         
         <!-- Speaker Image - Bottom Right -->
-        <div class="hero-speaker">
-            <div class="speaker-wrapper">
-                <img src="/assets/images/Background (Crop from the top).jpg" alt="Speaker" class="speaker-background">
-                <div class="speaker-overlay"></div>
-            </div>
+        <div class="hero-speaker reveal-fade-in">
+            <img src="/assets/images/speaker-hero.png" alt="Speaker" class="speaker-image">
         </div>
         
-        <!-- Blurred Partner Logos Background -->
-        <div class="partners-background">
-            <div class="partner-logo-blur"><img src="/assets/ui-components/Les SVG/Ils Nous Fais Confiance/Sanofi.svg" alt=""></div>
-            <div class="partner-logo-blur"><img src="/assets/ui-components/Les SVG/Ils Nous Fais Confiance/NOVO NORDISK.svg" alt=""></div>
-            <div class="partner-logo-blur"><img src="/assets/ui-components/Les SVG/Ils Nous Fais Confiance/Hikma.svg" alt=""></div>
-            <div class="partner-logo-blur"><img src="/assets/ui-components/Les SVG/Ils Nous Fais Confiance/Biopharm.svg" alt=""></div>
-            <div class="partner-logo-blur"><img src="/assets/ui-components/Les SVG/Ils Nous Fais Confiance/IMC.svg" alt=""></div>
-            <div class="partner-logo-blur"><img src="/assets/ui-components/Les SVG/Ils Nous Fais Confiance/SADEC.svg" alt=""></div>
-        </div>
-
         <!-- Central Glow Effect -->
         <div class="center-glow"></div>
     </section>
@@ -123,43 +123,82 @@
         </div>
     </div>
 
-    <!-- Video Showcase Section -->
-    <section id="videos" class="video-section">
-        <div class="video-carousel-container">
-            <!-- Navigation Arrows -->
-            <button class="video-nav video-nav-prev" id="video-prev" aria-label="Previous video">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="15 18 9 12 15 6"></polyline>
-                </svg>
-            </button>
-            
-            <div class="video-carousel-wrapper">
-                <div class="video-carousel-track" id="video-track">
-                    <!-- Videos will be populated by JavaScript -->
-                </div>
-            </div>
-            
-            <button class="video-nav video-nav-next" id="video-next" aria-label="Next video">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-            </button>
+    <!-- Projects Section - Both Images and Videos -->
+    <section id="projects" class="projects-wrapper">
+        <!-- Projects Title -->
+        <div class="projects-header reveal-fade-in">
+            <h2 class="projects-title" data-fr="Nos Projets" data-en="Our Projects">Nos Projets</h2>
+            <p class="projects-subtitle" data-fr="Découvrez nos réalisations exceptionnelles" data-en="Discover our exceptional achievements">Découvrez nos réalisations exceptionnelles</p>
         </div>
         
-        <!-- Pagination Dots -->
-        <div class="video-pagination" id="video-pagination"></div>
-        
-        <!-- Current Video Title -->
-        <div class="video-current-title" id="video-current-title"></div>
+        <!-- Image Banner Section -->
+        <div class="image-section reveal-fade-up">
+            <div class="image-carousel-container">
+                <!-- Navigation Arrows -->
+                <button class="image-nav image-nav-prev" id="image-prev" aria-label="Previous image">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                
+                <div class="image-carousel-wrapper">
+                    <div class="image-carousel-track" id="image-track">
+                        <!-- Images will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <button class="image-nav image-nav-next" id="image-next" aria-label="Next image">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Pagination Dots -->
+            <div class="image-pagination" id="image-pagination"></div>
+        </div>
+
+        <!-- Video Showcase Section -->
+        <div id="videos" class="video-section reveal-fade-up">
+            <div class="video-carousel-container">
+                <!-- Navigation Arrows -->
+                <button class="video-nav video-nav-prev" id="video-prev" aria-label="Previous video">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                
+                <div class="video-carousel-wrapper">
+                    <div class="video-carousel-track" id="video-track">
+                        <!-- Videos will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <button class="video-nav video-nav-next" id="video-next" aria-label="Next video">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Pagination Dots -->
+            <div class="video-pagination" id="video-pagination"></div>
+            
+            <!-- Current Video Title -->
+            <div class="video-current-title" id="video-current-title"></div>
+        </div>
     </section>
 
     <!-- Partners Logo Section -->
     <section id="partners" class="partners-section">
         <div class="container">
-            <h2 class="section-title" data-fr="Ils nous font confiance" data-en="They trust us">Ils nous font confiance</h2>
-            <div class="clients-scroll-container">
-                <div class="clients-scroll">
-                    <!-- Logos will be populated by JavaScript -->
+            <h2 class="section-title reveal-fade-in" data-fr="Ils nous font confiance" data-en="They trust us">Ils nous font confiance</h2>
+            <div class="clients-scroll-container reveal-fade-up">
+                <div class="clients-scroll clients-scroll-top">
+                    <!-- Top row logos will be populated by JavaScript -->
+                </div>
+                <div class="clients-scroll clients-scroll-bottom">
+                    <!-- Bottom row logos will be populated by JavaScript -->
                 </div>
             </div>
         </div>
@@ -167,7 +206,7 @@
 
     <!-- Description and Services Section -->
     <section id="services" class="services-main-section">
-        <div class="services-content">
+        <div class="services-content reveal-fade-in">
             <div class="brand-logo-description">
                 <img src="/assets/ui-components/Les SVG/Makeplus Logo Variation/Logotype - Text.svg" alt="makeplus">
             </div>
@@ -179,28 +218,42 @@
         <!-- Services Cards -->
         <div class="services-container">
             <div class="services-row services-row-top">
-                <div class="service-card glass-card">
-                    <span data-fr="Événementiel scientifique & corporate" data-en="Scientific & Corporate Events">Événementiel scientifique<br>& corporate</span>
+                <div class="service-card glass-card reveal-scale" data-service="scientific" style="transition-delay: 0.1s;">
+                    <img src="/assets/images/SERVICES MAKE PLUS PICS/Événementiel scientifique & corporate/gg.png" alt="Événementiel scientifique & corporate" class="service-image">
+                    <span class="service-title" data-fr="Événementiel scientifique & corporate" data-en="Scientific & Corporate Events">Événementiel scientifique<br>& corporate</span>
+                    <p class="service-description" data-fr="Organisation complète de congrès médicaux, symposiums, séminaires corporate et événements scientifiques de prestige. Nous gérons l'ensemble du cycle événementiel de A à Z." data-en="Complete organization of medical congresses, symposiums, corporate seminars, and prestigious scientific events. We manage the entire event cycle from A to Z.">Organisation complète de congrès médicaux, symposiums, séminaires corporate et événements scientifiques de prestige. Nous gérons l'ensemble du cycle événementiel de A à Z.</p>
                 </div>
-                <div class="service-card glass-card">
-                    <span data-fr="Communication par l'événement" data-en="Event Communication">Communication par<br>l'événement</span>
+                <div class="service-card glass-card reveal-scale" data-service="event-communication" style="transition-delay: 0.2s;">
+                    <img src="/assets/images/SERVICES MAKE PLUS PICS/Communication par l_événement/5.png" alt="Communication par l'événement" class="service-image">
+                    <span class="service-title" data-fr="Communication par l'événement" data-en="Event Communication">Communication par<br>l'événement</span>
+                    <p class="service-description" data-fr="Stratégies de communication événementielle innovantes pour marquer les esprits. Création d'expériences mémorables alignées avec vos objectifs de marque." data-en="Innovative event communication strategies to make lasting impressions. Creating memorable experiences aligned with your brand objectives.">Stratégies de communication événementielle innovantes pour marquer les esprits. Création d'expériences mémorables alignées avec vos objectifs de marque.</p>
                 </div>
-                <div class="service-card glass-card">
-                    <span data-fr="Solutions digitales & innovation" data-en="Digital Solutions & Innovation">Solutions digitales<br>& innovation</span>
+                <div class="service-card glass-card reveal-scale" data-service="digital-solutions" style="transition-delay: 0.3s;">
+                    <img src="/assets/images/SERVICES MAKE PLUS PICS/Solutions digitales & innovation/deg.png" alt="Solutions digitales & innovation" class="service-image">
+                    <span class="service-title" data-fr="Solutions digitales & innovation" data-en="Digital Solutions & Innovation">Solutions digitales<br>& innovation</span>
+                    <p class="service-description" data-fr="Plateformes événementielles hybrides, applications mobiles personnalisées, streaming professionnel et technologies interactives pour des événements connectés et immersifs." data-en="Hybrid event platforms, customized mobile applications, professional streaming, and interactive technologies for connected and immersive events.">Plateformes événementielles hybrides, applications mobiles personnalisées, streaming professionnel et technologies interactives pour des événements connectés et immersifs.</p>
                 </div>
-                <div class="service-card glass-card">
-                    <span data-fr="Communication digitale" data-en="Digital Communication">Communication<br>digitale</span>
+                <div class="service-card glass-card reveal-scale" data-service="digital-communication" style="transition-delay: 0.4s;">
+                    <img src="/assets/images/SERVICES MAKE PLUS PICS/Communication digitale/1.png" alt="Communication digitale" class="service-image">
+                    <span class="service-title" data-fr="Communication digitale" data-en="Digital Communication">Communication<br>digitale</span>
+                    <p class="service-description" data-fr="Stratégies digitales 360°, gestion de réseaux sociaux, content marketing, campagnes digitales et création de contenus engageants pour maximiser votre visibilité en ligne." data-en="360° digital strategies, social media management, content marketing, digital campaigns, and engaging content creation to maximize your online visibility.">Stratégies digitales 360°, gestion de réseaux sociaux, content marketing, campagnes digitales et création de contenus engageants pour maximiser votre visibilité en ligne.</p>
                 </div>
             </div>
             <div class="services-row services-row-bottom">
-                <div class="service-card glass-card">
-                    <span data-fr="Communication classique & supports" data-en="Classic Communication & Media">Communication classique<br>& supports</span>
+                <div class="service-card glass-card reveal-scale" data-service="classic-communication" style="transition-delay: 0.5s;">
+                    <img src="/assets/images/SERVICES MAKE PLUS PICS/Communication classique & supports/2.png" alt="Communication classique & supports" class="service-image">
+                    <span class="service-title" data-fr="Communication classique & supports" data-en="Classic Communication & Media">Communication classique<br>& supports</span>
+                    <p class="service-description" data-fr="Conception graphique, édition de supports print, signalétique événementielle, goodies personnalisés et tous supports de communication traditionnels avec une identité visuelle forte." data-en="Graphic design, print materials, event signage, custom promotional items, and all traditional communication materials with strong visual identity.">Conception graphique, édition de supports print, signalétique événementielle, goodies personnalisés et tous supports de communication traditionnels avec une identité visuelle forte.</p>
                 </div>
-                <div class="service-card glass-card">
-                    <span data-fr="Plateau technique & régie audiovisuelle" data-en="Technical Platform & Audiovisual Production">Plateau technique<br>& régie audiovisuelle</span>
+                <div class="service-card glass-card reveal-scale" data-service="technical-platform" style="transition-delay: 0.6s;">
+                    <img src="/assets/images/SERVICES MAKE PLUS PICS/Plateau technique & régie audiovisuelle/jj.png" alt="Plateau technique & régie audiovisuelle" class="service-image">
+                    <span class="service-title" data-fr="Plateau technique & régie audiovisuelle" data-en="Technical Platform & Audiovisual Production">Plateau technique<br>& régie audiovisuelle</span>
+                    <p class="service-description" data-fr="Régie audiovisuelle complète, sonorisation professionnelle, éclairages scéniques, captation vidéo multi-caméras et équipes techniques expertes pour un rendu impeccable." data-en="Complete audiovisual production, professional sound systems, stage lighting, multi-camera video capture, and expert technical teams for flawless delivery.">Régie audiovisuelle complète, sonorisation professionnelle, éclairages scéniques, captation vidéo multi-caméras et équipes techniques expertes pour un rendu impeccable.</p>
                 </div>
-                <div class="service-card glass-card">
-                    <span data-fr="Location de matériel événementiel & scénographie" data-en="Event Equipment Rental & Scenography">Location de matériel<br>événementiel & scénographie</span>
+                <div class="service-card glass-card reveal-scale" data-service="equipment-rental" style="transition-delay: 0.7s;">
+                    <img src="/assets/images/SERVICES MAKE PLUS PICS/Location de matériel événementiel & scénographie/gg.png" alt="Location de matériel événementiel & scénographie" class="service-image">
+                    <span class="service-title" data-fr="Location de matériel événementiel & scénographie" data-en="Event Equipment Rental & Scenography">Location de matériel<br>événementiel & scénographie</span>
+                    <p class="service-description" data-fr="Parc de matériel événementiel complet : mobilier, structures modulaires, décors sur-mesure, podiums, stand d'exposition et solutions scénographiques créatives." data-en="Complete event equipment inventory: furniture, modular structures, custom sets, podiums, exhibition stands, and creative scenographic solutions.">Parc de matériel événementiel complet : mobilier, structures modulaires, décors sur-mesure, podiums, stand d'exposition et solutions scénographiques créatives.</p>
                 </div>
             </div>
         </div>
@@ -208,7 +261,7 @@
 
     <!-- Contact Form Section -->
     <section id="contact" class="contact-section">
-        <div class="contact-container">
+        <div class="contact-container reveal-fade-up">
             <h2 class="contact-title" data-fr="Contactez-nous" data-en="Contact Us">Contactez-nous</h2>
             <p class="contact-subtitle" data-fr="Envoyez-nous un message et nous vous répondrons dans les plus brefs délais" data-en="Send us a message and we will get back to you as soon as possible">Envoyez-nous un message et nous vous répondrons dans les plus brefs délais</p>
             
@@ -276,13 +329,13 @@
                 <span>Cité SONALGAZ, Gue de Constantine, Alger</span>
             </div>
             <div class="footer-social">
-                <a href="#" class="social-link" aria-label="LinkedIn">
+                <a href="https://www.linkedin.com/company/makeplusdz/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
                     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                 </a>
-                <a href="#" class="social-link" aria-label="Instagram">
+                <a href="https://www.instagram.com/makeplus.dz/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
                     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                 </a>
-                <a href="#" class="social-link" aria-label="Facebook">
+                <a href="https://web.facebook.com/MakePlusDz?locale=fr_FR" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
                     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg>
                 </a>
                 <span class="social-handle">wemakeplus</span>
@@ -293,14 +346,73 @@
         </div>
     </footer>
 
+    <!-- Quote Request Popup -->
+    <div class="quote-popup-overlay" id="quote-popup-overlay">
+        <div class="quote-popup glass-card">
+            <button class="quote-popup-close" id="quote-popup-close" aria-label="Close">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            
+            <h2 class="quote-popup-title" data-fr="Demande de devis" data-en="Request a Quote">Demande de devis</h2>
+            <p class="quote-popup-subtitle" data-fr="Remplissez le formulaire ci-dessous et nous vous contacterons rapidement" data-en="Fill out the form below and we will contact you soon">Remplissez le formulaire ci-dessous et nous vous contacterons rapidement</p>
+            
+            <form class="quote-form" id="quote-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="quote-company" data-fr="Nom de l'entreprise" data-en="Company Name">Nom de l'entreprise</label>
+                        <input type="text" id="quote-company" name="company" class="form-input glass-input" required data-fr-placeholder="Nom de votre entreprise" data-en-placeholder="Your company name" minlength="2" maxlength="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="quote-person" data-fr="Nom de la personne" data-en="Contact Person">Nom de la personne</label>
+                        <input type="text" id="quote-person" name="person" class="form-input glass-input" required data-fr-placeholder="Prénom Nom" data-en-placeholder="First Last" minlength="3">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="quote-phone" data-fr="N° Téléphone" data-en="Phone Number">N° Téléphone</label>
+                    <input type="tel" id="quote-phone" name="phone" class="form-input glass-input" required data-fr-placeholder="+213 XXX XXX XXX" data-en-placeholder="+213 XXX XXX XXX">
+                </div>
+                
+                <div class="form-group">
+                    <label for="quote-event-type" data-fr="Type d'évènement" data-en="Event Type">Type d'évènement</label>
+                    <select id="quote-event-type" name="eventType" class="form-input glass-input" required>
+                        <option value="" data-fr="Sélectionnez un type" data-en="Select a type">Sélectionnez un type</option>
+                        <option value="congress-seminar" data-fr="Congrès / Séminaire" data-en="Congress / Seminar">Congrès / Séminaire</option>
+                        <option value="symposium-launch" data-fr="Symposium / Lancement d'un produit" data-en="Symposium / Product Launch">Symposium / Lancement d'un produit</option>
+                        <option value="webinar" data-fr="Webinaire" data-en="Webinar">Webinaire</option>
+                        <option value="rental-technical" data-fr="Location & Solution technique" data-en="Rental & Technical Solution">Location & Solution technique</option>
+                        <option value="other" data-fr="Autre" data-en="Other">Autre</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="quote-other-event-group" style="display: none;">
+                    <label for="quote-other-event" data-fr="Précisez le type d'évènement" data-en="Specify Event Type">Précisez le type d'évènement</label>
+                    <input type="text" id="quote-other-event" name="otherEvent" class="form-input glass-input" data-fr-placeholder="Décrivez votre type d'évènement" data-en-placeholder="Describe your event type" maxlength="200">
+                </div>
+                
+                <div class="form-group">
+                    <label for="quote-description" data-fr="Description du besoin" data-en="Description of Needs">Description du besoin</label>
+                    <textarea id="quote-description" name="description" rows="4" class="form-input glass-input" required data-fr-placeholder="Décrivez vos besoins en détail..." data-en-placeholder="Describe your needs in detail..." minlength="10" maxlength="2000"></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn glass-button">
+                    <span data-fr="Envoyer la demande" data-en="Send Request">Envoyer la demande</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- Sticky Quote Button -->
-    <a href="#contact" class="sticky-quote-btn" data-fr="Demande de devis" data-en="Request a quote">
+    <button class="sticky-quote-btn" id="sticky-quote-btn" data-fr="Demande de devis" data-en="Request a quote">
         <span>Demande de devis</span>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 12h14M12 5l7 7-7 7"/>
         </svg>
-    </a>
+    </button>
 
-    <script src="/js/main.js?v=20260202e"></script>
+    <script src="/js/main.js?v=20260210"></script>
 </body>
 </html>

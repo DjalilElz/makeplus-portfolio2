@@ -1,5 +1,8 @@
 // API Configuration
-export const API_BASE_URL = 'https://makeplus-portfolio-backend.vercel.app';
+// Always use production backend
+const API_BASE_URL = 'https://wemakeplus.com';
+
+export { API_BASE_URL };
 
 export const API_ENDPOINTS = {
   // Auth

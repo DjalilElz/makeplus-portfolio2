@@ -96,7 +96,7 @@ const styles = {
   logo: {
     fontSize: '24px',
     fontWeight: 'bold',
-    margin: '0 0 4px 0',
+    margin: '0 0 10px 0',
     background: 'linear-gradient(135deg, #872c7a, #b83db8)',
     WebkitBackgroundClip: 'text',
     WebkitTextFillColor: 'transparent',
@@ -112,7 +112,7 @@ const styles = {
     padding: '24px 0',
     display: 'flex',
     flexDirection: 'column',
-    gap: '4px',
+    gap: '10px',
   },
   navItem: {
     display: 'flex',
@@ -181,8 +181,22 @@ const styles = {
   main: {
     flex: 1,
     marginLeft: '280px',
+    width: 'calc(100% - 280px)',
+    minHeight: '100vh',
   },
   content: {
-    padding: '32px',
+    padding: '40px',
+    width: '100%',
+  },
+  '@media (maxWidth: 768px)': {
+    sidebar: {
+      width: '100%',
+      position: 'relative',
+      height: 'auto',
+    },
+    main: {
+      marginLeft: 0,
+      width: '100%',
+    },
   },
 };

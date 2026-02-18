@@ -19,11 +19,16 @@ export default function StatsPage() {
   const fetchStats = async () => {
     try {
       const response = await axios.get(API_ENDPOINTS.STATS);
-      if (response.data.data) {
-        setStats(response.data.data);
-      }
+      console.log('Stats response:', response.data);
+      const statsData = response.data.data || response.data || {};
+      setStats({
+        internationalCongress: statsData.internationalCongress || 0,
+        symposium: statsData.symposium || 0,
+        satisfiedCompanies: statsData.satisfiedCompanies || 0,
+      });
     } catch (error) {
       console.error('Error fetching stats:', error);
+      alert('Error loading statistics: ' + (error.response?.data?.message || error.message));
     } finally {
       setLoading(false);
     }
@@ -137,13 +142,14 @@ export default function StatsPage() {
 
 const styles = {
   container: {
-    maxWidth: '1000px',
+    width: '100%',
+    maxWidth: '1200px',
   },
   title: {
-    fontSize: '28px',
+    fontSize: '32px',
     fontWeight: 'bold',
     color: 'white',
-    margin: '0 0 8px 0',
+    margin: '0 0 10px 0',
   },
   subtitle: {
     fontSize: '16px',
@@ -154,8 +160,8 @@ const styles = {
     background: 'rgba(255, 255, 255, 0.05)',
     backdropFilter: 'blur(20px)',
     border: '1px solid rgba(255, 255, 255, 0.1)',
-    padding: '32px',
-    borderRadius: '12px',
+    padding: '36px',
+    borderRadius: '16px',
     boxShadow: '0 8px 32px rgba(0,0,0,0.3)',
   },
   statsGrid: {
@@ -231,14 +237,15 @@ const styles = {
   },
   submitButton: {
     width: '100%',
-    padding: '16px',
+    padding: '18px',
     background: 'linear-gradient(135deg, #872c7a 0%, #b83db8 100%)',
     color: 'white',
     border: 'none',
-    borderRadius: '8px',
-    fontSize: '16px',
+    borderRadius: '12px',
+    fontSize: '17px',
     fontWeight: '600',
     cursor: 'pointer',
-    transition: 'all 0.3s ease',
+    transition: 'all 0.2s ease',
+    boxShadow: '0 4px 12px rgba(135, 44, 122, 0.3)',
   },
 };

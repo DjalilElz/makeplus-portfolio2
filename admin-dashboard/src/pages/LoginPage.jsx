@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { API_BASE_URL } from '../config/api';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -18,9 +19,9 @@ export default function LoginPage() {
 
   const checkAPI = async () => {
     try {
-      const response = await fetch('https://makeplus-portfolio-backend.vercel.app/api/health');
+      const response = await fetch(`${API_BASE_URL}/api/health`);
       const data = await response.json();
-      if (data.status === 'healthy') {
+      if (data.status === 'healthy' || data.success) {
         setApiStatus('✅ Connected');
       } else {
         setApiStatus('⚠️ API Issue');

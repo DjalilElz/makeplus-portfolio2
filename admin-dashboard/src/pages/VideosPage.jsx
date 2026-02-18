@@ -26,9 +26,13 @@ export default function VideosPage() {
   const fetchVideos = async () => {
     try {
       const response = await axios.get(API_ENDPOINTS.VIDEOS);
-      setVideos(response.data.data);
+      console.log('Videos response:', response.data);
+      const videosData = response.data.data || response.data || [];
+      setVideos(Array.isArray(videosData) ? videosData : []);
     } catch (error) {
       console.error('Error fetching videos:', error);
+      alert('Error loading videos: ' + (error.response?.data?.message || error.message));
+      setVideos([]);
     } finally {
       setLoading(false);
     }
@@ -310,57 +314,63 @@ export default function VideosPage() {
 
 const styles = {
   container: {
-    maxWidth: '1400px',
+    width: '100%',
   },
   header: {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: '32px',
+    padding: '0 8px',
   },
   title: {
-    fontSize: '28px',
+    fontSize: '32px',
     fontWeight: 'bold',
-    color: '#333',
+    color: 'white',
     margin: 0,
   },
   addButton: {
-    padding: '12px 24px',
-    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+    padding: '14px 28px',
+    background: 'linear-gradient(135deg, #872c7a, #b83db8)',
     color: 'white',
     border: 'none',
-    borderRadius: '8px',
-    fontSize: '14px',
+    borderRadius: '12px',
+    fontSize: '15px',
     fontWeight: '600',
     cursor: 'pointer',
+    transition: 'transform 0.2s, box-shadow 0.2s',
+    boxShadow: '0 4px 12px rgba(135, 44, 122, 0.3)',
   },
   helperText: {
     fontSize: '12px',
-    color: '#666',
+    color: 'rgba(255, 255, 255, 0.6)',
     marginTop: '4px',
   },
   categoryBadge: {
     display: 'inline-block',
-    padding: '4px 12px',
-    background: '#e3f2fd',
-    color: '#1976d2',
+    padding: '6px 14px',
+    background: 'rgba(135, 44, 122, 0.3)',
+    color: '#b83db8',
+    border: '1px solid rgba(184, 61, 184, 0.3)',
     borderRadius: '12px',
     fontSize: '12px',
-    fontWeight: '500',
+    fontWeight: '600',
     marginBottom: '8px',
   },
   uploadForm: {
-    background: 'white',
+    background: 'rgba(255, 255, 255, 0.05)',
+    backdropFilter: 'blur(20px)',
+    border: '1px solid rgba(255, 255, 255, 0.1)',
     padding: '32px',
-    borderRadius: '12px',
+    borderRadius: '16px',
     marginBottom: '32px',
-    boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+    boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3)',
   },
   formTitle: {
-    fontSize: '20px',
+    fontSize: '24px',
     fontWeight: 'bold',
     marginBottom: '24px',
-    color: '#333',
+    color: 'white',
   },
   formGrid: {
     display: 'grid',
@@ -376,14 +386,17 @@ const styles = {
   label: {
     fontSize: '14px',
     fontWeight: '600',
-    color: '#555',
+    color: 'rgba(255, 255, 255, 0.9)',
   },
   input: {
-    padding: '12px',
+    padding: '14px',
     fontSize: '14px',
-    border: '2px solid #e0e0e0',
-    borderRadius: '8px',
+    border: '1px solid rgba(255, 255, 255, 0.2)',
+    borderRadius: '10px',
     outline: 'none',
+    background: 'rgba(255, 255, 255, 0.08)',
+    color: 'white',
+    transition: 'border-color 0.2s, background 0.2s',
   },
   fileInput: {
     padding: '8px',
@@ -424,25 +437,31 @@ const styles = {
     display: 'block',
   },
   submitButton: {
-    padding: '14px 32px',
-    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+    padding: '16px 40px',
+    background: 'linear-gradient(135deg, #872c7a, #b83db8)',
     color: 'white',
     border: 'none',
-    borderRadius: '8px',
+    borderRadius: '12px',
     fontSize: '16px',
     fontWeight: '600',
     cursor: 'pointer',
+    transition: 'transform 0.2s, box-shadow 0.2s',
+    boxShadow: '0 4px 12px rgba(135, 44, 122, 0.3)',
   },
   videoGrid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fill, minmax(350px, 1fr))',
-    gap: '24px',
+    gridTemplateColumns: 'repeat(auto-fill, minmax(380px, 1fr))',
+    gap: '28px',
+    padding: '8px',
   },
   videoCard: {
-    background: 'white',
-    borderRadius: '12px',
+    background: 'rgba(255, 255, 255, 0.05)',
+    backdropFilter: 'blur(20px)',
+    border: '1px solid rgba(255, 255, 255, 0.1)',
+    borderRadius: '16px',
     overflow: 'hidden',
-    boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+    boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3)',
+    transition: 'transform 0.2s, box-shadow 0.2s',
   },
   videoThumbnail: {
     width: '100%',
@@ -456,46 +475,52 @@ const styles = {
     fontSize: '18px',
     fontWeight: 'bold',
     margin: '0 0 8px 0',
-    color: '#333',
+    color: 'white',
   },
   videoDesc: {
     fontSize: '14px',
-    color: '#666',
+    color: 'rgba(255, 255, 255, 0.7)',
     margin: '0 0 12px 0',
+    lineHeight: '1.5',
   },
   videoMeta: {
     display: 'flex',
     gap: '16px',
     fontSize: '13px',
+    flexWrap: 'wrap',
   },
   metaItem: {
-    color: '#999',
+    color: 'rgba(255, 255, 255, 0.5)',
   },
   videoActions: {
     padding: '16px',
-    borderTop: '1px solid #eee',
+    borderTop: '1px solid rgba(255, 255, 255, 0.1)',
     display: 'flex',
     gap: '12px',
   },
   toggleButton: {
     flex: 1,
-    padding: '10px',
-    background: '#4CAF50',
+    padding: '12px',
+    background: 'rgba(76, 175, 80, 0.8)',
     color: 'white',
-    border: 'none',
-    borderRadius: '6px',
+    border: '1px solid rgba(76, 175, 80, 0.5)',
+    borderRadius: '8px',
     fontSize: '14px',
+    fontWeight: '600',
     cursor: 'pointer',
+    transition: 'all 0.2s',
   },
   deleteButton: {
     flex: 1,
-    padding: '10px',
-    background: '#f44336',
+    padding: '12px',
+    background: 'rgba(244, 67, 54, 0.8)',
     color: 'white',
-    border: 'none',
-    borderRadius: '6px',
+    border: '1px solid rgba(244, 67, 54, 0.5)',
+    borderRadius: '8px',
     fontSize: '14px',
+    fontWeight: '600',
     cursor: 'pointer',
+    transition: 'all 0.2s',
   },
   emptyState: {
     gridColumn: '1 / -1',

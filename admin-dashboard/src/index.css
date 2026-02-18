@@ -47,10 +47,11 @@ a:hover {
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
+  padding: 0;
   min-width: 320px;
   min-height: 100vh;
+  width: 100vw;
+  height: 100vh;
   background-image: 
     radial-gradient(ellipse 60% 40% at 50% 50%, rgba(135, 44, 122, 0.25) 0%, transparent 60%),
     radial-gradient(ellipse 40% 30% at 50% 60%, rgba(184, 61, 184, 0.15) 0%, transparent 50%);
@@ -84,4 +85,57 @@ button:focus,
 button:focus-visible {
   outline: 2px solid var(--accent-magenta);
   outline-offset: 2px;
+}
+
+/* Input styling */
+input,
+textarea {
+  font-family: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--accent-magenta-light) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(135, 44, 122, 0.5);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(184, 61, 184, 0.7);
+}
+
+/* Global Dashboard Responsive Styles */
+@media (max-width: 768px) {
+  body {
+    place-items: flex-start;
+  }
+  
+  h1 {
+    font-size: 2em;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.5em;
+  }
 }

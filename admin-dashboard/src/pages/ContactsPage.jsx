@@ -16,9 +16,13 @@ export default function ContactsPage() {
   const fetchContacts = async () => {
     try {
       const response = await axios.get(API_ENDPOINTS.CONTACTS);
-      setContacts(response.data.data);
+      console.log('Contacts response:', response.data);
+      const contactsData = response.data.data || response.data || [];
+      setContacts(Array.isArray(contactsData) ? contactsData : []);
     } catch (error) {
       console.error('Error fetching contacts:', error);
+      alert('Error loading contacts: ' + (error.response?.data?.message || error.message));
+      setContacts([]);
     } finally {
       setLoading(false);
     }
@@ -72,10 +76,10 @@ export default function ContactsPage() {
             All ({contacts.length})
           </button>
           <button
-            onClick={() => setFilter('new')}
-            style={{...styles.filterButton, ...(filter === 'new' ? styles.filterActive : {})}}
+            onClick={() => setFilter('unread')}
+            style={{...styles.filterButton, ...(filter === 'unread' ? styles.filterActive : {})}}
           >
-            🔴 New ({contacts.filter(c => c.status === 'new').length})
+            🔴 Unread ({contacts.filter(c => c.status === 'unread').length})
           </button>
           <button
             onClick={() => setFilter('read')}
@@ -84,10 +88,10 @@ export default function ContactsPage() {
             📖 Read ({contacts.filter(c => c.status === 'read').length})
           </button>
           <button
-            onClick={() => setFilter('replied')}
-            style={{...styles.filterButton, ...(filter === 'replied' ? styles.filterActive : {})}}
+            onClick={() => setFilter('responded')}
+            style={{...styles.filterButton, ...(filter === 'responded' ? styles.filterActive : {})}}
           >
-            ✅ Replied ({contacts.filter(c => c.status === 'replied').length})
+            ✅ Responded ({contacts.filter(c => c.status === 'responded').length})
           </button>
         </div>
 
@@ -112,9 +116,9 @@ export default function ContactsPage() {
                       {contact.firstName} {contact.lastName}
                     </span>
                     <span style={styles.contactStatus}>
-                      {contact.status === 'new' && '🔴'}
+                      {contact.status === 'unread' && '🔴'}
                       {contact.status === 'read' && '📖'}
-                      {contact.status === 'replied' && '✅'}
+                      {contact.status === 'responded' && '✅'}
                     </span>
                   </div>
                   <div style={styles.contactSubject}>{contact.subject}</div>
@@ -183,17 +187,17 @@ export default function ContactsPage() {
                       📖 Mark as Read
                     </button>
                     <button
-                      onClick={() => updateStatus(selectedContact._id, 'replied')}
+                      onClick={() => updateStatus(selectedContact._id, 'responded')}
                       style={styles.statusButton}
-                      disabled={selectedContact.status === 'replied'}
+                      disabled={selectedContact.status === 'responded'}
                     >
-                      ✅ Mark as Replied
+                      ✅ Mark as Responded
                     </button>
                     <button
-                      onClick={() => updateStatus(selectedContact._id, 'new')}
+                      onClick={() => updateStatus(selectedContact._id, 'unread')}
                       style={styles.statusButton}
                     >
-                      🔄 Mark as New
+                      🔄 Mark as Unread
                     </button>
                   </div>
                 </div>
@@ -212,32 +216,36 @@ export default function ContactsPage() {
 
 const styles = {
   container: {
-    maxWidth: '1600px',
+    width: '100%',
   },
   title: {
-    fontSize: '28px',
+    fontSize: '32px',
     fontWeight: 'bold',
-    color: '#333',
-    marginBottom: '24px',
+    color: 'white',
+    marginBottom: '28px',
   },
   filters: {
     display: 'flex',
     gap: '12px',
-    marginBottom: '24px',
+    marginBottom: '28px',
+    flexWrap: 'wrap',
   },
   filterButton: {
-    padding: '10px 20px',
-    background: 'white',
-    border: '2px solid #e0e0e0',
-    borderRadius: '8px',
+    padding: '12px 24px',
+    background: 'rgba(255, 255, 255, 0.05)',
+    border: '1px solid rgba(255, 255, 255, 0.2)',
+    borderRadius: '10px',
     fontSize: '14px',
+    fontWeight: '600',
+    color: 'rgba(255, 255, 255, 0.7)',
     cursor: 'pointer',
     transition: 'all 0.2s',
   },
   filterActive: {
-    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+    background: 'linear-gradient(135deg, #872c7a, #b83db8)',
     color: 'white',
     borderColor: 'transparent',
+    boxShadow: '0 4px 12px rgba(135, 44, 122, 0.3)',
   },
   layout: {
     display: 'grid',
@@ -246,20 +254,23 @@ const styles = {
     height: 'calc(100vh - 250px)',
   },
   listPanel: {
-    background: 'white',
-    borderRadius: '12px',
-    padding: '16px',
+    background: 'rgba(255, 255, 255, 0.05)',
+    backdropFilter: 'blur(20px)',
+    border: '1px solid rgba(255, 255, 255, 0.1)',
+    borderRadius: '16px',
+    padding: '20px',
     overflowY: 'auto',
-    boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+    boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3)',
   },
   contactItem: {
-    padding: '16px',
-    borderBottom: '1px solid #eee',
+    padding: '18px',
+    borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
     cursor: 'pointer',
     transition: 'background 0.2s',
+    borderRadius: '8px',
   },
   contactItemActive: {
-    background: '#f0f0f0',
+    background: 'rgba(135, 44, 122, 0.2)',
   },
   contactHeader: {
     display: 'flex',
@@ -270,63 +281,67 @@ const styles = {
   contactName: {
     fontSize: '16px',
     fontWeight: 'bold',
-    color: '#333',
+    color: 'white',
   },
   contactStatus: {
     fontSize: '18px',
   },
   contactSubject: {
     fontSize: '14px',
-    color: '#666',
+    color: 'rgba(255, 255, 255, 0.8)',
     marginBottom: '4px',
     fontWeight: '500',
   },
   contactEmail: {
     fontSize: '13px',
-    color: '#999',
+    color: 'rgba(255, 255, 255, 0.5)',
     marginBottom: '4px',
   },
   contactDate: {
     fontSize: '12px',
-    color: '#bbb',
+    color: 'rgba(255, 255, 255, 0.4)',
   },
   detailPanel: {
-    background: 'white',
-    borderRadius: '12px',
-    padding: '32px',
+    background: 'rgba(255, 255, 255, 0.05)',
+    backdropFilter: 'blur(20px)',
+    border: '1px solid rgba(255, 255, 255, 0.1)',
+    borderRadius: '16px',
+    padding: '36px',
     overflowY: 'auto',
-    boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+    boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3)',
   },
   detailHeader: {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: '24px',
-    paddingBottom: '16px',
-    borderBottom: '2px solid #eee',
+    marginBottom: '28px',
+    paddingBottom: '20px',
+    borderBottom: '2px solid rgba(255, 255, 255, 0.1)',
   },
   detailTitle: {
-    fontSize: '24px',
+    fontSize: '26px',
     fontWeight: 'bold',
-    color: '#333',
+    color: 'white',
     margin: 0,
   },
   deleteBtn: {
-    padding: '10px 20px',
-    background: '#f44336',
+    padding: '12px 24px',
+    background: 'rgba(244, 67, 54, 0.8)',
     color: 'white',
-    border: 'none',
-    borderRadius: '8px',
+    border: '1px solid rgba(244, 67, 54, 0.5)',
+    borderRadius: '10px',
     fontSize: '14px',
+    fontWeight: '600',
     cursor: 'pointer',
+    transition: 'all 0.2s',
   },
   detailInfo: {
     marginBottom: '24px',
   },
   infoRow: {
     fontSize: '15px',
-    color: '#555',
-    marginBottom: '12px',
+    color: 'rgba(255, 255, 255, 0.8)',
+    marginBottom: '14px',
     lineHeight: '1.6',
   },
   message: {
@@ -334,23 +349,26 @@ const styles = {
   },
   messageLabel: {
     display: 'block',
-    fontSize: '16px',
-    color: '#333',
-    marginBottom: '12px',
+    fontSize: '17px',
+    color: 'white',
+    marginBottom: '14px',
+    fontWeight: '600',
   },
   messageContent: {
-    padding: '16px',
-    background: '#f9f9f9',
-    borderRadius: '8px',
+    padding: '20px',
+    background: 'rgba(255, 255, 255, 0.05)',
+    border: '1px solid rgba(255, 255, 255, 0.1)',
+    borderRadius: '12px',
     fontSize: '15px',
     lineHeight: '1.8',
-    color: '#555',
+    color: 'rgba(255, 255, 255, 0.8)',
     whiteSpace: 'pre-wrap',
   },
   statusActions: {
-    padding: '20px',
-    background: '#f0f0f0',
-    borderRadius: '8px',
+    padding: '24px',
+    background: 'rgba(255, 255, 255, 0.03)',
+    border: '1px solid rgba(255, 255, 255, 0.1)',
+    borderRadius: '12px',
   },
   statusButtons: {
     display: 'flex',
@@ -358,25 +376,29 @@ const styles = {
     marginTop: '12px',
   },
   statusButton: {
-    padding: '10px 20px',
-    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+    padding: '12px 24px',
+    background: 'linear-gradient(135deg, #872c7a, #b83db8)',
     color: 'white',
     border: 'none',
-    borderRadius: '6px',
+    borderRadius: '10px',
     fontSize: '14px',
+    fontWeight: '600',
     cursor: 'pointer',
+    transition: 'all 0.2s',
+    boxShadow: '0 4px 12px rgba(135, 44, 122, 0.3)',
   },
   emptyState: {
-    padding: '40px 20px',
+    padding: '60px 20px',
     textAlign: 'center',
-    color: '#999',
+    color: 'rgba(255, 255, 255, 0.5)',
+    fontSize: '15px',
   },
   emptyDetail: {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     height: '100%',
-    color: '#999',
-    fontSize: '16px',
+    color: 'rgba(255, 255, 255, 0.5)',
+    fontSize: '17px',
   },
 };

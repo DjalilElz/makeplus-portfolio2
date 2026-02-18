@@ -13,9 +13,9 @@ makeplus-portfolio/
 
 ## 🌐 Live URLs
 
-- **Website**: https://public-five-sepia-99.vercel.app
-- **Admin Dashboard**: https://07d27a3f.makeplus-admin.pages.dev
-- **Backend API**: https://makeplus-portfolio-backend.vercel.app
+- **Website**: https://wemakeplus.com
+- **Admin Dashboard**: https://wemakeplus.com/admin
+- **Backend API**: https://wemakeplus.com/api
 
 ## 🚀 Tech Stack
 
@@ -45,7 +45,7 @@ makeplus-portfolio/
 
 - Email: elaziziabdeldjalil@gmail.com
 - Password: Admin123!Change
-- Dashboard: https://07d27a3f.makeplus-admin.pages.dev
+- Dashboard: https://wemakeplus.com/admin
 
 ## 🛠️ Local Development
 
@@ -144,9 +144,9 @@ npx wrangler pages deploy dist --project-name=makeplus-admin
 4. Check admin dashboard console
 
 **Test URLs:**
-- Health check: https://makeplus-portfolio-backend.vercel.app/api/health
-- Stats: https://makeplus-portfolio-backend.vercel.app/api/content/stats
-- Videos: https://makeplus-portfolio-backend.vercel.app/api/content/videos
+- Health check: https://wemakeplus.com/api/health
+- Stats: https://wemakeplus.com/api/content/stats
+- Videos: https://wemakeplus.com/api/content/videos
 
 ---
 

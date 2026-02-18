@@ -497,9 +497,9 @@ let videos = [];
 async function fetchVideos() {
     try {
         console.log('📡 Fetching videos...');
-        const response = await fetch(`${API_BASE_URL}/content/videos`);
-        if (!response.ok) throw new Error('Failed to fetch videos');
-        const result = await response.json();
+        
+        // Use the new API service
+        const result = await window.ApiService.getVideos();
 
         if (!result.success || !result.data || result.data.length === 0) {
             console.log('⚠️ No videos found');
@@ -528,7 +528,15 @@ async function fetchVideos() {
             console.error('❌ Error in buildVideoGrid:', gridError);
         }
     } catch (err) {
-        console.error('❌ Error fetching videos:', err);
+        if (err instanceof window.ApiError) {
+            console.error('❌ API Error fetching videos:', {
+                message: err.message,
+                statusCode: err.statusCode
+            });
+        } else {
+            console.error('❌ Error fetching videos:', err);
+        }
+        // Could add user-visible error message here if needed
     }
 }
 
@@ -802,10 +810,9 @@ function updateVideoDisplay() {
 // Fetch and update statistics
 async function fetchStatistics() {
     try {
-        const response = await fetch(`${API_BASE_URL}/content/stats`);
-        if (!response.ok) throw new Error('Failed to fetch statistics');
-
-        const result = await response.json();
+        // Use the new API service
+        const result = await window.ApiService.getStats();
+        
         if (result.success && result.data) {
             const stats = result.data;
 
@@ -822,19 +829,27 @@ async function fetchStatistics() {
                 statNumbers[2].dataset.target = stats.satisfiedCompanies.value;
                 statNumbers[2].textContent = stats.satisfiedCompanies.value + '+';
             }
+            
+            console.log('✅ Statistics updated successfully');
         }
     } catch (error) {
-        console.error('Error fetching statistics:', error);
+        if (error instanceof window.ApiError) {
+            console.error('❌ API Error fetching statistics:', {
+                message: error.message,
+                statusCode: error.statusCode
+            });
+        } else {
+            console.error('❌ Error fetching statistics:', error);
+        }
         // Keep default values if fetch fails
     }
 }
 // Fetch partner logos from API
 async function fetchPartners() {
     try {
-        const response = await fetch(`${API_BASE_URL}/content/partners`);
-        if (!response.ok) throw new Error('Failed to fetch partners');
-
-        const result = await response.json();
+        // Use the new API service
+        const result = await window.ApiService.getPartners();
+        
         if (result.success && result.data && result.data.length > 0) {
             // Store partners data globally
             partnersData = result.data;
@@ -845,7 +860,14 @@ async function fetchPartners() {
             console.log(`✅ Loaded ${partnersData.length} partners from API`);
         }
     } catch (error) {
-        console.error('Error fetching partners:', error);
+        if (error instanceof window.ApiError) {
+            console.error('❌ API Error fetching partners:', {
+                message: error.message,
+                statusCode: error.statusCode
+            });
+        } else {
+            console.error('❌ Error fetching partners:', error);
+        }
         // Keep fallback logos if fetch fails
         console.log('⚠️ Using fallback partner logos');
     }
@@ -854,18 +876,20 @@ async function fetchPartners() {
 // Submit contact form
 async function submitContactForm(formData) {
     try {
-        const response = await fetch(`${API_BASE_URL}/contact`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(formData)
-        });
-
-        const result = await response.json();
+        // Use the new API service with built-in validation
+        const result = await window.ApiService.submitContact(formData);
+        console.log('✅ Contact form submitted successfully');
         return result;
     } catch (error) {
-        console.error('Error submitting contact form:', error);
+        if (error instanceof window.ApiError) {
+            console.error('❌ API Error submitting contact form:', {
+                message: error.message,
+                statusCode: error.statusCode,
+                response: error.response
+            });
+        } else {
+            console.error('❌ Error submitting contact form:', error);
+        }
         throw error;
     }
 }
@@ -875,8 +899,48 @@ function initializeContactForm() {
     const form = document.querySelector('.contact-form');
     if (!form) return;
 
+    // Add error message container if it doesn't exist
+    let errorContainer = form.querySelector('.form-error-message');
+    if (!errorContainer) {
+        errorContainer = document.createElement('div');
+        errorContainer.className = 'form-error-message';
+        errorContainer.style.cssText = `
+            display: none;
+            margin: 15px 0;
+            padding: 12px 15px;
+            background: linear-gradient(135deg, #fef2f2, #fee2e2);
+            border-left: 4px solid #ef4444;
+            border-radius: 8px;
+            color: #991b1b;
+            font-size: 14px;
+        `;
+        form.insertBefore(errorContainer, form.querySelector('.submit-btn'));
+    }
+
+    // Add success message container if it doesn't exist
+    let successContainer = form.querySelector('.form-success-message');
+    if (!successContainer) {
+        successContainer = document.createElement('div');
+        successContainer.className = 'form-success-message';
+        successContainer.style.cssText = `
+            display: none;
+            margin: 15px 0;
+            padding: 12px 15px;
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border-left: 4px solid #10b981;
+            border-radius: 8px;
+            color: #065f46;
+            font-size: 14px;
+        `;
+        form.insertBefore(successContainer, form.querySelector('.submit-btn'));
+    }
+
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
+
+        // Hide previous messages
+        errorContainer.style.display = 'none';
+        successContainer.style.display = 'none';
 
         const submitBtn = form.querySelector('.submit-btn');
         const originalText = submitBtn.querySelector('span').textContent;
@@ -906,7 +970,12 @@ function initializeContactForm() {
 
             if (result.success) {
                 // Success message
-                submitBtn.querySelector('span').textContent = currentLanguage === 'fr' ? '✓ Message envoyé!' : '✓ Message sent!';
+                successContainer.innerHTML = currentLanguage === 'fr' 
+                    ? '<strong>✓ Message envoyé avec succès!</strong><br>Nous vous répondrons dans les plus brefs délais.'
+                    : '<strong>✓ Message sent successfully!</strong><br>We will get back to you as soon as possible.';
+                successContainer.style.display = 'block';
+                
+                submitBtn.querySelector('span').textContent = currentLanguage === 'fr' ? '✓ Envoyé!' : '✓ Sent!';
                 submitBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
 
                 // Reset form after 2 seconds
@@ -915,13 +984,40 @@ function initializeContactForm() {
                     submitBtn.disabled = false;
                     submitBtn.querySelector('span').textContent = originalText;
                     submitBtn.style.background = '';
-                }, 2000);
+                    successContainer.style.display = 'none';
+                }, 3000);
             } else {
                 throw new Error(result.message || 'Failed to send message');
             }
         } catch (error) {
-            // Error message
-            submitBtn.querySelector('span').textContent = currentLanguage === 'fr' ? '✗ Erreur - Réessayez' : '✗ Error - Try again';
+            // Error message with details
+            let errorMsg = '';
+            
+            if (error instanceof window.ApiError) {
+                // Handle API validation errors
+                if (error.statusCode === 400 && error.response?.errors) {
+                    errorMsg = error.response.errors.join('<br>');
+                } else if (error.statusCode === 429) {
+                    errorMsg = currentLanguage === 'fr' 
+                        ? 'Trop de tentatives. Veuillez réessayer dans quelques minutes.'
+                        : 'Too many attempts. Please try again in a few minutes.';
+                } else if (error.statusCode === 0) {
+                    errorMsg = currentLanguage === 'fr'
+                        ? 'Pas de connexion internet. Veuillez vérifier votre connexion.'
+                        : 'No internet connection. Please check your connection.';
+                } else {
+                    errorMsg = error.message;
+                }
+            } else {
+                errorMsg = currentLanguage === 'fr'
+                    ? 'Une erreur est survenue. Veuillez réessayer.'
+                    : 'An error occurred. Please try again.';
+            }
+
+            errorContainer.innerHTML = `<strong>✗ ${currentLanguage === 'fr' ? 'Erreur' : 'Error'}:</strong><br>${errorMsg}`;
+            errorContainer.style.display = 'block';
+            
+            submitBtn.querySelector('span').textContent = currentLanguage === 'fr' ? 'Réessayer' : 'Try again';
             submitBtn.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
 
             setTimeout(() => {

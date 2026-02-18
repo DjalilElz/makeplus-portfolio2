@@ -1,9 +1,11 @@
 const express = require('express');
 const path = require('path');
 const cors = require('cors');
-const mongoose = require('mongoose');
 const multer = require('multer');
 require('dotenv').config();
+
+// Import database configuration
+const { sequelize, testConnection } = require('./config/database');
 
 // Import models
 const Video = require('./models/Video');
@@ -12,25 +14,19 @@ const Stats = require('./models/Stats');
 const Contact = require('./models/Contact');
 const Admin = require('./models/Admin');
 
-// Import middleware
+// Import middleware  
 const { protect, generateToken } = require('./middleware/auth');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 5000;
 
 // Debug environment variables
 console.log('🚀 Server starting...');
 console.log('PORT:', PORT);
 console.log('NODE_ENV:', process.env.NODE_ENV);
-console.log('All env vars:', Object.keys(process.env).filter(k => k.includes('MONGO') || k.includes('JWT')));
-console.log('MONGODB_URI raw:', JSON.stringify(process.env.MONGODB_URI));
-console.log('MONGODB_URI exists:', !!process.env.MONGODB_URI);
-console.log('MONGODB_URI length:', process.env.MONGODB_URI?.length);
+console.log('Database:', process.env.DB_NAME);
+console.log('DB Host:', process.env.DB_HOST);
 console.log('JWT_SECRET exists:', !!process.env.JWT_SECRET);
-
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/makeplus-portfolio';
-
-console.log('Final MONGODB_URI to use:', MONGODB_URI?.substring(0, 30) + '...');
 
 // CORS Configuration
 const allowedOrigins = [
@@ -77,87 +73,44 @@ const upload = multer({
   }
 });
 
-// Connect to MongoDB with better error handling
-console.log('🔌 Attempting to connect to MongoDB...');
-console.log('MongoDB URI:', MONGODB_URI ? 'Set (length: ' + MONGODB_URI.length + ')' : 'NOT SET');
+// Connect to MySQL Database
+console.log('🔌 Connecting to MySQL database...');
 
-mongoose.connect(MONGODB_URI, {
-  serverSelectionTimeoutMS: 5000,
-  socketTimeoutMS: 45000,
-  family: 4 // Use IPv4, skip trying IPv6
-})
-.then(() => {
-  console.log('✅ MongoDB Connected Successfully');
-  console.log('Database:', mongoose.connection.name);
-  console.log('Host:', mongoose.connection.host);
-})
-.catch(err => {
-  console.error('❌ MongoDB Connection Error:', err.message);
-  console.error('Error name:', err.name);
-  console.error('Full error:', err);
+testConnection().then(async (connected) => {
+  if (connected) {
+    // Sync database models
+    if (process.env.DB_SYNC === 'true') {
+      const alter = process.env.DB_ALTER === 'true';
+      console.log(`📊 Syncing database models${alter ? ' with ALTER' : ''}...`);
+      
+      try {
+        await sequelize.sync({ alter });
+        console.log('✅ Database models synchronized');
+      } catch (error) {
+        console.error('❌ Database sync error:', error.message);
+      }
+    }
+  } else {
+    console.log('⚠️ Server starting without database connection');
+  }
 });
 
-// Handle MongoDB connection events
-mongoose.connection.on('connected', () => {
-  console.log('✅ Mongoose connected to MongoDB');
-});
-
-mongoose.connection.on('error', (err) => {
-  console.error('❌ Mongoose connection error:', err);
-});
-
-mongoose.connection.on('disconnected', () => {
-  console.log('⚠️ Mongoose disconnected from MongoDB');
-});
-
-// Middleware to ensure MongoDB is connected before processing requests
-const ensureMongoConnection = async (req, res, next) => {
-  if (mongoose.connection.readyState === 1) {
-    // Connected
+// Middleware to ensure database connection
+const ensureDatabaseConnection = async (req, res, next) => {
+  try {
+    await sequelize.authenticate();
     return next();
+  } catch (error) {
+    console.error('❌ Database connection failed:', error.message);
+    return res.status(503).json({
+      success: false,
+      error: 'Database connection unavailable. Please try again later.'
+    });
   }
-  
-  if (mongoose.connection.readyState === 0) {
-    // Disconnected - try to reconnect
-    console.log('⚠️ MongoDB not connected, attempting to connect...');
-    try {
-      await mongoose.connect(MONGODB_URI, {
-        serverSelectionTimeoutMS: 5000,
-        socketTimeoutMS: 45000,
-        family: 4
-      });
-      console.log('✅ MongoDB reconnected successfully');
-      return next();
-    } catch (error) {
-      console.error('❌ Failed to connect to MongoDB:', error.message);
-      return res.status(503).json({
-        success: false,
-        error: 'Database connection unavailable. Please try again.'
-      });
-    }
-  }
-  
-  // Connecting (readyState 2) or disconnecting (readyState 3)
-  console.log('⏳ MongoDB connection in progress, waiting...');
-  
-  // Wait up to 5 seconds for connection
-  const timeout = setTimeout(() => {
-    if (mongoose.connection.readyState !== 1) {
-      return res.status(503).json({
-        success: false,
-        error: 'Database connection timeout'
-      });
-    }
-  }, 5000);
-  
-  mongoose.connection.once('connected', () => {
-    clearTimeout(timeout);
-    next();
-  });
 };
 
 // Apply connection check to all API routes
-app.use('/api', ensureMongoConnection);
+app.use('/api', ensureDatabaseConnection);
 
 // ===================================
 // PUBLIC API ROUTES (Portfolio Frontend)

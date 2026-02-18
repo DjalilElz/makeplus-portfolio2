@@ -1,53 +1,78 @@
-const mongoose = require('mongoose');
+const { DataTypes } = require('sequelize');
+const { sequelize } = require('../config/database');
 
-const videoSchema = new mongoose.Schema({
-  titleFr: { 
-    type: String, 
-    required: true 
+const Video = sequelize.define('Video', {
+  id: {
+    type: DataTypes.INTEGER,
+    primaryKey: true,
+    autoIncrement: true
   },
-  titleEn: { 
-    type: String, 
-    required: true 
+  title_fr: {
+    type: DataTypes.STRING(200),
+    allowNull: false
   },
-  descriptionFr: String,
-  descriptionEn: String,
-  youtubeUrl: { 
-    type: String, 
-    required: true 
+  title_en: {
+    type: DataTypes.STRING(200),
+    allowNull: false
   },
-  youtubeVideoId: {
-    type: String,
-    required: true
+  description_fr: {
+    type: DataTypes.TEXT,
+    allowNull: true
   },
-  category: String,
-  tags: [String],
-  order: { 
-    type: Number, 
-    default: 0 
+  description_en: {
+    type: DataTypes.TEXT,
+    allowNull: true
   },
-  isActive: { 
-    type: Boolean, 
-    default: true 
+  youtube_url: {
+    type: DataTypes.STRING(255),
+    allowNull: false
+  },
+  youtube_video_id: {
+    type: DataTypes.STRING(50),
+    allowNull: true
+  },
+  category: {
+    type: DataTypes.STRING(50),
+    allowNull: true
+  },
+  tags: {
+    type: DataTypes.JSON,
+    defaultValue: [],
+    allowNull: false
+  },
+  display_order: {
+    type: DataTypes.INTEGER,
+    defaultValue: 0,
+    allowNull: false
+  },
+  is_active: {
+    type: DataTypes.BOOLEAN,
+    defaultValue: true,
+    allowNull: false
+  },
+  created_by: {
+    type: DataTypes.INTEGER,
+    allowNull: true,
+    references: {
+      model: 'admins',
+      key: 'id'
+    }
   }
-}, { 
-  timestamps: true 
+}, {
+  tableName: 'videos',
+  timestamps: true,
+  underscored: true,
+  indexes: [
+    { fields: ['display_order'] },
+    { fields: ['is_active'] },
+    { fields: ['created_at'] }
+  ]
 });
-
-// Create index for faster queries
-videoSchema.index({ order: 1, isActive: 1 });
 
 // Virtual for thumbnail URL
-videoSchema.virtual('thumbnail').get(function() {
-  return `https://img.youtube.com/vi/${this.youtubeVideoId}/maxresdefault.jpg`;
-});
-
-// Virtual for duration (placeholder - can be enhanced with YouTube API)
-videoSchema.virtual('duration').get(function() {
-  return '';
-});
-
-// Ensure virtuals are included in JSON
-videoSchema.set('toJSON', { virtuals: true });
+Video.prototype.getThumbnail = function() {
+  return `https://img.youtube.com/vi/${this.youtube_video_id}/maxresdefault.jpg`;
+};
 videoSchema.set('toObject', { virtuals: true });
 
 module.exports = mongoose.model('Video', videoSchema);

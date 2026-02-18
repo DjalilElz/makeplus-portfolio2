@@ -1,32 +1,47 @@
-const mongoose = require('mongoose');
+const { DataTypes } = require('sequelize');
+const { sequelize } = require('../config/database');
 
-const partnerSchema = new mongoose.Schema({
-  name: { 
-    type: String, 
-    required: true 
+const Partner = sequelize.define('Partner', {
+  id: {
+    type: DataTypes.INTEGER,
+    primaryKey: true,
+    autoIncrement: true
   },
-  logo: { 
-    type: String, 
-    required: true  // Base64 encoded image or URL
+  name: {
+    type: DataTypes.STRING(100),
+    allowNull: false
   },
-  logoMimeType: { 
-    type: String, 
-    default: 'image/png' 
+  logo: {
+    type: DataTypes.TEXT('long'),
+    allowNull: false
   },
-  website: String,
-  order: { 
-    type: Number, 
-    default: 0 
+  logo_mime_type: {
+    type: DataTypes.STRING(50),
+    defaultValue: 'image/png',
+    allowNull: false
   },
-  isActive: { 
-    type: Boolean, 
-    default: true 
+  website: {
+    type: DataTypes.STRING(255),
+    allowNull: true
+  },
+  display_order: {
+    type: DataTypes.INTEGER,
+    defaultValue: 0,
+    allowNull: false
+  },
+  is_active: {
+    type: DataTypes.BOOLEAN,
+    defaultValue: true,
+    allowNull: false
   }
-}, { 
-  timestamps: true 
+}, {
+  tableName: 'partners',
+  timestamps: true,
+  underscored: true,
+  indexes: [
+    { fields: ['display_order'] },
+    { fields: ['is_active'] }
+  ]
 });
 
-// Create index for faster queries
-partnerSchema.index({ order: 1, isActive: 1 });
-
-module.exports = mongoose.model('Partner', partnerSchema);
+module.exports = Partner;

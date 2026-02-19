@@ -1104,11 +1104,18 @@ app.get('/api/admin/contacts/stats/summary', protect, async (req, res) => {
 // SERVE STATIC FILES & FALLBACK
 // ===================================
 
-// Serve static files from the public directory
+// Serve static files from the public directory (portfolio frontend)
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Handle all other routes by serving index.html (for client-side routing)
-app.get('*', (req, res) => {
+// Handle all other routes EXCEPT /admin (for client-side routing)
+// Admin dashboard should be served by Apache, not Node.js
+app.get('*', (req, res, next) => {
+    // Don't handle /admin routes - let Apache serve them
+    if (req.path.startsWith('/admin')) {
+        return next();
+    }
+    
+    // Serve portfolio frontend index.html for all other routes
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
